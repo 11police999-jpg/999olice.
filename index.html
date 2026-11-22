@@ -1252,11 +1252,11 @@
                 <div class="form-row keep-two-cols">
                     <div class="form-group">
                         <label>اليوم</label>
-                        <input type="text" id="power-day">
+                        <input type="text" id="power-day" placeholder="مثال: الخميس">
                     </div>
                     <div class="form-group">
                         <label>التاريخ</label>
-                        <input type="text" id="power-date">
+                        <input type="text" id="power-date" placeholder="مثال: 1448/6/2 هـ">
                     </div>
                 </div>
                 <div class="form-row">
@@ -1602,14 +1602,6 @@
             const dateString = now.toLocaleDateString('ar-SA', optionsDate);
             const staticDateDisplay = document.getElementById('static-date-display');
             if(staticDateDisplay) staticDateDisplay.innerText = dateString;
-
-            const dayName = now.toLocaleDateString('ar-SA', { weekday: 'long' });
-            const dayNumberHijri = now.toLocaleDateString('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' });
-
-            const powerDay = document.getElementById('power-day');
-            const powerDate = document.getElementById('power-date');
-            if(powerDay && !powerDay.value) powerDay.value = dayName;
-            if(powerDate && !powerDate.value) powerDate.value = dayNumberHijri;
         }
 
         setInterval(updateClockAndDate, 1000);
