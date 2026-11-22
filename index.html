@@ -232,7 +232,7 @@
             font-weight: 700;
         }
 
-        input[type="text"], input[type="number"], input[type="date"], select {
+        input[type="text"], input[type="number"], input[type="date"], select, textarea.note-textarea {
             width: 100%;
             padding: 0.9rem 1rem;
             background-color: var(--midnight-black);
@@ -243,7 +243,13 @@
             transition: border-color 0.3s, box-shadow 0.3s;
         }
 
-        input:focus {
+        textarea.note-textarea {
+            resize: vertical;
+            min-height: 85px;
+            line-height: 1.6;
+        }
+
+        input:focus, textarea.note-textarea:focus {
             outline: none;
             border-color: var(--gold-accent);
             box-shadow: 0 0 12px rgba(212, 175, 55, 0.4);
@@ -254,6 +260,95 @@
             color: var(--gold-light);
             background-color: #0c0c0c;
             font-weight: bold;
+        }
+
+        .note-trigger-btn {
+            background: rgba(212, 175, 55, 0.08);
+            color: var(--gold-light);
+            border: 1px dashed rgba(212, 175, 55, 0.5);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 12px;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .note-trigger-btn:hover {
+            background: rgba(212, 175, 55, 0.16);
+            border-color: var(--gold-accent);
+            color: #ffffff;
+        }
+
+        .note-box-wrapper {
+            margin-top: 12px;
+            padding: 14px;
+            border-radius: 10px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--border-royal);
+        }
+
+        .note-box-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .note-box-header label {
+            margin: 0;
+            color: var(--gold-light);
+            font-size: 0.98rem;
+        }
+
+        .note-hide-btn {
+            background: transparent;
+            border: 1px solid #444;
+            color: var(--text-dim);
+            border-radius: 6px;
+            padding: 2px 10px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .note-hide-btn:hover {
+            border-color: var(--gold-accent);
+            color: var(--gold-light);
+        }
+
+        .print-note-box {
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(30, 41, 59, 0.65);
+            border: 1px solid #444;
+            border-right: 4px solid var(--gold-accent);
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+
+        .print-note-title {
+            color: var(--gold-accent);
+            font-size: 0.98rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .print-note-content {
+            color: var(--text-pure);
+            font-size: 0.96rem;
+            font-weight: 600;
+            line-height: 1.65;
+            white-space: pre-line;
+            word-break: break-word;
         }
 
         .btn {
@@ -409,6 +504,25 @@
             border-radius: 20px;
             padding: 25px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9);
+        }
+
+        #display-wrap {
+            max-width: 680px;
+            padding: 18px;
+        }
+
+        #display-wrap .header-section h2 {
+            font-size: 1.45rem;
+        }
+
+        #display-wrap .header-section h3 {
+            font-size: 1.05rem;
+        }
+
+        #display-wrap .global-date-banner {
+            padding: 7px 14px;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
         }
 
         .header-section {
@@ -601,10 +715,10 @@
         .match-card {
             background: rgba(30, 41, 59, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-right: 6px solid #fbbf24;
-            border-radius: 12px;
-            padding: 15px 20px;
-            margin-bottom: 15px;
+            border-right: 5px solid #fbbf24;
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 10px;
             page-break-inside: avoid;
             break-inside: avoid;
         }
@@ -613,35 +727,37 @@
             display: flex;
             justify-content: flex-end;
             align-items: center;
-            margin-bottom: 10px;
-            padding-bottom: 8px;
+            margin-bottom: 6px;
+            padding-bottom: 5px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
         }
 
         .time-badge {
             background: rgba(251, 191, 36, 0.2);
-            padding: 4px 14px;
-            border-radius: 15px;
+            padding: 2px 10px;
+            border-radius: 12px;
             color: #fbbf24;
             border: 1px solid rgba(251, 191, 36, 0.4);
-            font-size: 1rem;
-            font-weight: 900;
+            font-size: 0.85rem;
+            font-weight: 800;
         }
 
         .teams-display {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 18px;
-            font-size: 1.45rem;
-            font-weight: 900;
-            margin: 15px 0;
+            gap: 10px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin: 8px 0;
             color: #ffffff;
         }
 
         .team-name {
             flex: 1;
-            word-break: break-word;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .team-name:first-child {
@@ -654,8 +770,8 @@
 
         .team-vs {
             color: #fbbf24;
-            margin: 0 6px;
-            font-size: 1.55rem;
+            margin: 0 4px;
+            font-size: 1.1rem;
             font-style: italic;
             font-weight: 900;
             flex-shrink: 0;
@@ -664,16 +780,16 @@
         .meta-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 15px;
+            gap: 6px;
+            margin-top: 8px;
             background: rgba(15, 23, 42, 0.6);
-            padding: 10px;
-            border-radius: 8px;
+            padding: 6px 8px;
+            border-radius: 6px;
         }
 
         .meta-item { text-align: center; }
-        .meta-label { display: block; color: #94a3b8; font-size: 0.8rem; margin-bottom: 2px; }
-        .meta-value { color: #ffffff; font-weight: 700; font-size: 1rem; }
+        .meta-label { display: block; color: #94a3b8; font-size: 0.72rem; margin-bottom: 1px; }
+        .meta-value { color: #ffffff; font-weight: 700; font-size: 0.85rem; }
 
         .match-btn-primary {
             background: linear-gradient(135deg, #f59e0b, #92400e);
@@ -896,12 +1012,29 @@
                 font-size: 1.05rem !important;
             }
 
+            .match-card {
+                padding: 15px 20px !important;
+                margin-bottom: 15px !important;
+            }
+
+            .time-badge {
+                padding: 4px 14px !important;
+                font-size: 1rem !important;
+            }
+
             .teams-display {
                 display: flex !important;
                 justify-content: center !important;
                 align-items: center !important;
                 gap: 16px !important;
                 font-size: 1.5rem !important;
+                margin: 15px 0 !important;
+            }
+
+            .team-name {
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
             }
 
             .team-name:first-child {
@@ -910,6 +1043,25 @@
 
             .team-name:last-child {
                 text-align: right !important;
+            }
+
+            .team-vs {
+                font-size: 1.55rem !important;
+                margin: 0 6px !important;
+            }
+
+            .meta-grid {
+                padding: 10px !important;
+                margin-top: 15px !important;
+                gap: 10px !important;
+            }
+
+            .meta-label {
+                font-size: 0.8rem !important;
+            }
+
+            .meta-value {
+                font-size: 1rem !important;
             }
 
             .strength-cards-grid {
@@ -928,6 +1080,24 @@
             .print-table th,
             .print-table td {
                 padding: 0.45rem 0.6rem !important;
+                font-size: 0.95rem !important;
+            }
+
+            .print-note-box {
+                background: #141414 !important;
+                border-color: #444444 !important;
+                border-right: 4px solid #fbbf24 !important;
+                padding: 10px 14px !important;
+                margin-top: 12px !important;
+            }
+
+            .print-note-title {
+                color: #fbbf24 !important;
+                font-size: 0.95rem !important;
+            }
+
+            .print-note-content {
+                color: #ffffff !important;
                 font-size: 0.95rem !important;
             }
 
@@ -1036,8 +1206,18 @@
                     </div>
                 </div>
 
-                <button class="match-btn-secondary" onclick="addEntry()">+ إضافة مباراة أخرى</button>
-                <button class="match-btn-primary" onclick="generateLuxuryDisplay()" style="margin-top: 15px;">عرض الجدول الفاخر</button>
+                <button type="button" class="match-btn-secondary" onclick="addEntry()">+ إضافة مباراة أخرى</button>
+
+                <button type="button" id="matches-note-btn" class="note-trigger-btn" onclick="toggleNoteBox('matches')">+ ملاحظة</button>
+                <div id="matches-note-box" class="note-box-wrapper" style="display: none;">
+                    <div class="note-box-header">
+                        <label for="matches-note-input">ملاحظة (اختياري)</label>
+                        <button type="button" class="note-hide-btn" onclick="toggleNoteBox('matches')">إخفاء</button>
+                    </div>
+                    <textarea id="matches-note-input" class="note-textarea" rows="3" placeholder="اكتب ملاحظتك هنا إن وجدت..."></textarea>
+                </div>
+
+                <button type="button" class="match-btn-primary" onclick="generateLuxuryDisplay()" style="margin-top: 15px;">عرض الجدول</button>
             </div>
 
             <div class="luxury-container" id="display-wrap" style="display: none;">
@@ -1048,10 +1228,11 @@
 
                 <div id="global-banner-area"></div>
                 <div id="cards-area"></div>
+                <div id="matches-note-display"></div>
 
                 <div class="no-print-actions">
-                    <button class="match-btn-primary" onclick="window.print()">طباعة السجل</button>
-                    <button class="match-btn-secondary" onclick="resetView('form-wrap', 'display-wrap')">تعديل البيانات</button>
+                    <button type="button" class="match-btn-primary" onclick="window.print()">طباعة السجل</button>
+                    <button type="button" class="match-btn-secondary" onclick="resetView('form-wrap', 'display-wrap')">تعديل البيانات</button>
                 </div>
             </div>
         </div>
@@ -1108,7 +1289,27 @@
                         <input type="number" id="power-vehicle" placeholder="اتركه فارغاً أو صفر" min="0">
                     </div>
                 </div>
-                <button class="match-btn-primary" onclick="generatePowerDisplay()" style="margin-top: 15px;">عرض التقرير الفاخر</button>
+                <div class="form-row keep-two-cols">
+                    <div class="form-group">
+                        <label>مسمى المخالفة (اختياري)</label>
+                        <input type="text" id="power-custom-name" placeholder="اكتب مسمى المخالفة">
+                    </div>
+                    <div class="form-group">
+                        <label>عدد المخالفات (اختياري)</label>
+                        <input type="number" id="power-custom-count" placeholder="اتركه فارغاً أو صفر" min="0">
+                    </div>
+                </div>
+
+                <button type="button" id="power-note-btn" class="note-trigger-btn" onclick="toggleNoteBox('power')">+ ملاحظة</button>
+                <div id="power-note-box" class="note-box-wrapper" style="display: none;">
+                    <div class="note-box-header">
+                        <label for="power-note-input">ملاحظة (اختياري)</label>
+                        <button type="button" class="note-hide-btn" onclick="toggleNoteBox('power')">إخفاء</button>
+                    </div>
+                    <textarea id="power-note-input" class="note-textarea" rows="3" placeholder="اكتب ملاحظتك هنا إن وجدت..."></textarea>
+                </div>
+
+                <button type="button" class="match-btn-primary" onclick="generatePowerDisplay()" style="margin-top: 15px;">عرض التقرير</button>
             </div>
 
             <div class="luxury-container" id="power-display-wrap" style="display: none;">
@@ -1118,6 +1319,7 @@
                 </div>
                 <div id="power-banner-area"></div>
                 <div id="power-table-area"></div>
+                <div id="power-note-display"></div>
 
                 <div class="print-footer">
                     <div></div>
@@ -1125,8 +1327,8 @@
                 </div>
 
                 <div class="no-print-actions">
-                    <button class="match-btn-primary" onclick="window.print()">طباعة التقرير</button>
-                    <button class="match-btn-secondary" onclick="resetView('power-form-wrap', 'power-display-wrap')">تعديل البيانات</button>
+                    <button type="button" class="match-btn-primary" onclick="window.print()">طباعة التقرير</button>
+                    <button type="button" class="match-btn-secondary" onclick="resetView('power-form-wrap', 'power-display-wrap')">تعديل البيانات</button>
                 </div>
             </div>
         </div>
@@ -1272,7 +1474,16 @@
                     </div>
                 </div>
 
-                <button class="match-btn-primary" style="margin-top: 1.8rem;" onclick="generateCompletionDisplay()">عرض تقرير التكميل الفاخر</button>
+                <button type="button" id="comp-note-btn" class="note-trigger-btn" onclick="toggleNoteBox('comp')">+ ملاحظة</button>
+                <div id="comp-note-box" class="note-box-wrapper" style="display: none;">
+                    <div class="note-box-header">
+                        <label for="comp-note-input">ملاحظة (اختياري)</label>
+                        <button type="button" class="note-hide-btn" onclick="toggleNoteBox('comp')">إخفاء</button>
+                    </div>
+                    <textarea id="comp-note-input" class="note-textarea" rows="3" placeholder="اكتب ملاحظتك هنا إن وجدت..."></textarea>
+                </div>
+
+                <button type="button" class="match-btn-primary" style="margin-top: 1.8rem;" onclick="generateCompletionDisplay()">عرض تقرير التكميل</button>
             </div>
 
             <!-- عرض التقرير النهائي للتكميل -->
@@ -1286,6 +1497,7 @@
                 </div>
                 <div id="comp-banner-area"></div>
                 <div id="comp-table-area"></div>
+                <div id="comp-note-display"></div>
 
                 <div class="print-footer">
                     <div></div>
@@ -1293,14 +1505,60 @@
                 </div>
 
                 <div class="no-print-actions">
-                    <button class="match-btn-primary" onclick="window.print()">طباعة التقرير</button>
-                    <button class="match-btn-secondary" onclick="resetView('comp-form-wrap', 'comp-display-wrap')">تعديل البيانات</button>
+                    <button type="button" class="match-btn-primary" onclick="window.print()">طباعة التقرير</button>
+                    <button type="button" class="match-btn-secondary" onclick="resetView('comp-form-wrap', 'comp-display-wrap')">تعديل البيانات</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        window.toggleNoteBox = function(sectionKey) {
+            const box = document.getElementById(`${sectionKey}-note-box`);
+            const btn = document.getElementById(`${sectionKey}-note-btn`);
+            const input = document.getElementById(`${sectionKey}-note-input`);
+            if (!box) return;
+
+            const isHidden = box.style.display === 'none' || box.style.display === '';
+            if (isHidden) {
+                box.style.display = 'block';
+                if (btn) btn.style.display = 'none';
+                if (input) input.focus();
+            } else {
+                if (input) input.value = '';
+                box.style.display = 'none';
+                if (btn) btn.style.display = 'inline-flex';
+            }
+        };
+
+        function renderNoteSection(sectionKey, displayElementId) {
+            const target = document.getElementById(displayElementId);
+            const input = document.getElementById(`${sectionKey}-note-input`);
+            if (!target) return;
+
+            const noteValue = input ? input.value.trim() : '';
+            if (!noteValue) {
+                target.innerHTML = '';
+                return;
+            }
+
+            target.innerHTML = `
+                <div class="print-note-box">
+                    <div class="print-note-title">ملاحظة</div>
+                    <div class="print-note-content">${escapeHtml(noteValue)}</div>
+                </div>
+            `;
+        }
+
         window.switchView = function(viewId) {
             document.querySelectorAll('.view').forEach(view => view.classList.remove('active'));
             const targetView = document.getElementById(viewId);
@@ -1391,8 +1649,8 @@
             const bannerArea = document.getElementById('global-banner-area');
             bannerArea.innerHTML = `
                 <div class="global-date-banner">
-                    <span>📅 ${globalDay}</span>
-                    <span>الموافق: ${globalDate}</span>
+                    <span>اليوم: ${escapeHtml(globalDay)}</span>
+                    <span>التاريخ: ${escapeHtml(globalDate)}</span>
                 </div>
             `;
 
@@ -1411,21 +1669,23 @@
                 card.className = 'match-card';
                 card.innerHTML = `
                     <div class="match-header">
-                        <span class="time-badge">⏰ ${time}</span>
+                        <span class="time-badge">⏰ ${escapeHtml(time)}</span>
                     </div>
                     <div class="teams-display">
-                        <div class="team-name">${t1}</div>
+                        <div class="team-name">${escapeHtml(t1)}</div>
                         <div class="team-vs">VS</div>
-                        <div class="team-name">${t2}</div>
+                        <div class="team-name">${escapeHtml(t2)}</div>
                     </div>
                     <div class="meta-grid">
-                        <div class="meta-item"><span class="meta-label">اللعبة</span><span class="meta-value">${game}</span></div>
-                        <div class="meta-item"><span class="meta-label">الدرجة</span><span class="meta-value">${grade}</span></div>
-                        <div class="meta-item"><span class="meta-label">الموقع</span><span class="meta-value">${loc}</span></div>
+                        <div class="meta-item"><span class="meta-label">اللعبة</span><span class="meta-value">${escapeHtml(game)}</span></div>
+                        <div class="meta-item"><span class="meta-label">الدرجة</span><span class="meta-value">${escapeHtml(grade)}</span></div>
+                        <div class="meta-item"><span class="meta-label">الموقع</span><span class="meta-value">${escapeHtml(loc)}</span></div>
                     </div>
                 `;
                 cardsArea.appendChild(card);
             }
+
+            renderNoteSection('matches', 'matches-note-display');
 
             document.getElementById('form-wrap').style.display = 'none';
             document.getElementById('display-wrap').style.display = 'block';
@@ -1459,7 +1719,7 @@
                 const div = document.createElement('div');
                 div.className = 'name-input-item';
                 div.innerHTML = `
-                    <input type="text" class="name-field-${category}" placeholder="أدخل اسم الفرد رقم ${i + 1}" value="${val}">
+                    <input type="text" class="name-field-${category}" placeholder="أدخل اسم الفرد رقم ${i + 1}" value="${escapeHtml(val)}">
                 `;
                 container.appendChild(div);
             }
@@ -1494,28 +1754,33 @@
             const wantedInput = document.getElementById('power-wanted').value;
             const drugsInput = document.getElementById('power-drugs').value;
             const vehicleInput = document.getElementById('power-vehicle').value;
+            const customNameInput = document.getElementById('power-custom-name').value.trim();
+            const customCountInput = document.getElementById('power-custom-count').value;
 
             document.getElementById('power-banner-area').innerHTML = `
                 <div class="global-date-banner">
-                    <span>📅 ${day}</span>
-                    <span>الموافق: ${date}</span>
+                    <span>اليوم: ${escapeHtml(day)}</span>
+                    <span>التاريخ: ${escapeHtml(date)}</span>
                 </div>
             `;
 
             let rowsHtml = `
-                <tr><td>مخالفي نظام الإقامة والعمل</td><td>${violators}</td></tr>
-                <tr><td>المخالفات المرورية</td><td>${traffic}</td></tr>
-                <tr><td>مخالفات الذوق العام</td><td>${publicViolations}</td></tr>
+                <tr><td>مخالفي نظام الإقامة والعمل</td><td>${escapeHtml(violators)}</td></tr>
+                <tr><td>المخالفات المرورية</td><td>${escapeHtml(traffic)}</td></tr>
+                <tr><td>مخالفات الذوق العام</td><td>${escapeHtml(publicViolations)}</td></tr>
             `;
 
             if (drugsInput !== '' && parseInt(drugsInput) > 0) {
-                rowsHtml += `<tr><td>ضبط مخدرات</td><td>${drugsInput}</td></tr>`;
+                rowsHtml += `<tr><td>ضبط مخدرات</td><td>${escapeHtml(drugsInput)}</td></tr>`;
             }
             if (vehicleInput !== '' && parseInt(vehicleInput) > 0) {
-                rowsHtml += `<tr><td>ضبط مركبة مطلوبة</td><td>${vehicleInput}</td></tr>`;
+                rowsHtml += `<tr><td>ضبط مركبة مطلوبة</td><td>${escapeHtml(vehicleInput)}</td></tr>`;
             }
             if (wantedInput !== '' && parseInt(wantedInput) > 0) {
-                rowsHtml += `<tr><td>أشخاص مطلوبين</td><td>${wantedInput}</td></tr>`;
+                rowsHtml += `<tr><td>أشخاص مطلوبين</td><td>${escapeHtml(wantedInput)}</td></tr>`;
+            }
+            if (customNameInput !== '' && customCountInput !== '' && parseInt(customCountInput) > 0) {
+                rowsHtml += `<tr><td>${escapeHtml(customNameInput)}</td><td>${escapeHtml(customCountInput)}</td></tr>`;
             }
 
             document.getElementById('power-table-area').innerHTML = `
@@ -1531,6 +1796,8 @@
                     </tbody>
                 </table>
             `;
+
+            renderNoteSection('power', 'power-note-display');
 
             document.getElementById('power-form-wrap').style.display = 'none';
             document.getElementById('power-display-wrap').style.display = 'block';
@@ -1555,15 +1822,15 @@
 
             document.getElementById('comp-banner-area').innerHTML = `
                 <div class="global-date-banner">
-                    <span>📅 ${dayToUse}</span>
-                    <span>الموافق: ${dateToUse}</span>
+                    <span>اليوم: ${escapeHtml(dayToUse)}</span>
+                    <span>التاريخ: ${escapeHtml(dateToUse)}</span>
                 </div>
             `;
 
             const getNamesList = (catClass) => {
                 const inputs = document.querySelectorAll(`.${catClass}`);
                 const names = Array.from(inputs).map(inp => inp.value.trim()).filter(n => n !== '');
-                return names.length > 0 ? names.join('، ') : '---';
+                return names.length > 0 ? names.map(escapeHtml).join('، ') : '---';
             };
 
             const absentCount = document.getElementById('count-absent').value || 0;
@@ -1588,11 +1855,11 @@
                 <div class="strength-cards-grid">
                     <div class="strength-card-primary">
                         <div class="strength-card-title">القوة الأساسية</div>
-                        <div class="strength-card-value">(${total})</div>
+                        <div class="strength-card-value">(${escapeHtml(total)})</div>
                     </div>
                     <div class="strength-card-actual">
                         <div class="strength-card-title">القوة الفعلية</div>
-                        <div class="strength-card-value">(${actual})</div>
+                        <div class="strength-card-value">(${escapeHtml(actual)})</div>
                     </div>
                 </div>
                 <table class="print-table">
@@ -1604,17 +1871,19 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr><td>الغياب</td><td>${absentCount}</td><td>${absentNames}</td></tr>
-                        <tr><td>الإجازة</td><td>${leavesCount}</td><td>${leavesNames}</td></tr>
-                        <tr><td>الإجازات المرضية</td><td>${sickCount}</td><td>${sickNames}</td></tr>
-                        <tr><td>الانتدابات</td><td>${dutiesCount}</td><td>${dutiesNames}</td></tr>
-                        <tr><td>توقيف</td><td>${detentionCount}</td><td>${detentionNames}</td></tr>
-                        <tr><td>الدورات</td><td>${coursesCount}</td><td>${coursesNames}</td></tr>
-                        <tr><td>تطبيق</td><td>${applicationCount}</td><td>${applicationNames}</td></tr>
-                        <tr><td>تعدية</td><td>${transferCount}</td><td>${transferNames}</td></tr>
+                        <tr><td>الغياب</td><td>${escapeHtml(absentCount)}</td><td>${absentNames}</td></tr>
+                        <tr><td>الإجازة</td><td>${escapeHtml(leavesCount)}</td><td>${leavesNames}</td></tr>
+                        <tr><td>الإجازات المرضية</td><td>${escapeHtml(sickCount)}</td><td>${sickNames}</td></tr>
+                        <tr><td>الانتدابات</td><td>${escapeHtml(dutiesCount)}</td><td>${dutiesNames}</td></tr>
+                        <tr><td>توقيف</td><td>${escapeHtml(detentionCount)}</td><td>${detentionNames}</td></tr>
+                        <tr><td>الدورات</td><td>${escapeHtml(coursesCount)}</td><td>${coursesNames}</td></tr>
+                        <tr><td>تطبيق</td><td>${escapeHtml(applicationCount)}</td><td>${applicationNames}</td></tr>
+                        <tr><td>تعدية</td><td>${escapeHtml(transferCount)}</td><td>${transferNames}</td></tr>
                     </tbody>
                 </table>
             `;
+
+            renderNoteSection('comp', 'comp-note-display');
 
             document.getElementById('comp-form-wrap').style.display = 'none';
             document.getElementById('comp-display-wrap').style.display = 'block';
