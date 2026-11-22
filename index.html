@@ -46,22 +46,23 @@
 
         header.main-header .main-dept-title {
             color: var(--gold-light);
-            font-size: 2.2rem;
+            font-size: 2.5rem;
             font-weight: 900;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.45rem;
             letter-spacing: 1px;
             text-shadow: 0 5px 15px rgba(212, 175, 55, 0.5);
-            line-height: 1.3;
+            line-height: 1.25;
         }
 
         header.main-header .top-sub-title {
             color: var(--gold-accent);
-            font-size: 1.5rem;
-            letter-spacing: 1px;
+            font-size: 1.2rem;
+            letter-spacing: 0.5px;
             text-shadow: 0 5px 15px rgba(212, 175, 55, 0.5);
             margin-bottom: 1.5rem;
             line-height: 1.3;
             font-weight: 800;
+            white-space: nowrap;
         }
 
         .header-clocks-wrapper {
@@ -790,8 +791,8 @@
         }
 
         @media (max-width: 600px) {
-            header.main-header .top-sub-title,
-            header.main-header .main-dept-title { font-size: 1.6rem; }
+            header.main-header .main-dept-title { font-size: 1.95rem; }
+            header.main-header .top-sub-title { font-size: 1.02rem; }
             .welcome-screen h1 { font-size: 1.4rem; }
             .card { padding: 1.4rem; }
             .form-row { grid-template-columns: 1fr; gap: 1rem; }
@@ -935,7 +936,6 @@
                 display: flex !important;
             }
 
-            /* تعيين لون أبيض ناصع لعبارة شرطة منطقة الجوف عند الطباعة */
             .signature-line {
                 border-top: none !important;
                 font-size: 1.3rem !important;
@@ -1227,6 +1227,30 @@
                         </div>
                         <div id="names-courses" class="names-inputs-container"></div>
                     </div>
+
+                    <div class="comp-category-box" data-cat="application">
+                        <div class="comp-category-header">
+                            <label>تطبيق</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('application', -1)">-</button>
+                                <input type="number" id="count-application" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('application')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('application', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-application" class="names-inputs-container"></div>
+                    </div>
+
+                    <div class="comp-category-box" data-cat="transfer">
+                        <div class="comp-category-header">
+                            <label>تعدية</label>
+                            <div class="small-counter-group">
+                                <button type="button" class="counter-btn" onclick="adjustCount('transfer', -1)">-</button>
+                                <input type="number" id="count-transfer" class="counter-input small-input" value="0" min="0" onchange="updateNameInputs('transfer')">
+                                <button type="button" class="counter-btn" onclick="adjustCount('transfer', 1)">+</button>
+                            </div>
+                        </div>
+                        <div id="names-transfer" class="names-inputs-container"></div>
+                    </div>
                 </div>
                 
                 <div class="actual-strength-box">
@@ -1450,8 +1474,10 @@
             const duties = parseInt(document.getElementById('count-duties').value) || 0;
             const detention = parseInt(document.getElementById('count-detention').value) || 0;
             const courses = parseInt(document.getElementById('count-courses').value) || 0;
+            const application = parseInt(document.getElementById('count-application').value) || 0;
+            const transfer = parseInt(document.getElementById('count-transfer').value) || 0;
 
-            const nonPresent = absent + leaves + sick + duties + detention + courses;
+            const nonPresent = absent + leaves + sick + duties + detention + courses + application + transfer;
             const actual = total - nonPresent;
 
             document.getElementById('comp-actual').value = actual;
@@ -1546,6 +1572,8 @@
             const dutiesCount = document.getElementById('count-duties').value || 0;
             const detentionCount = document.getElementById('count-detention').value || 0;
             const coursesCount = document.getElementById('count-courses').value || 0;
+            const applicationCount = document.getElementById('count-application').value || 0;
+            const transferCount = document.getElementById('count-transfer').value || 0;
 
             const absentNames = getNamesList('name-field-absent');
             const leavesNames = getNamesList('name-field-leaves');
@@ -1553,6 +1581,8 @@
             const dutiesNames = getNamesList('name-field-duties');
             const detentionNames = getNamesList('name-field-detention');
             const coursesNames = getNamesList('name-field-courses');
+            const applicationNames = getNamesList('name-field-application');
+            const transferNames = getNamesList('name-field-transfer');
 
             document.getElementById('comp-table-area').innerHTML = `
                 <div class="strength-cards-grid">
@@ -1580,6 +1610,8 @@
                         <tr><td>الانتدابات</td><td>${dutiesCount}</td><td>${dutiesNames}</td></tr>
                         <tr><td>توقيف</td><td>${detentionCount}</td><td>${detentionNames}</td></tr>
                         <tr><td>الدورات</td><td>${coursesCount}</td><td>${coursesNames}</td></tr>
+                        <tr><td>تطبيق</td><td>${applicationCount}</td><td>${applicationNames}</td></tr>
+                        <tr><td>تعدية</td><td>${transferCount}</td><td>${transferNames}</td></tr>
                     </tbody>
                 </table>
             `;
